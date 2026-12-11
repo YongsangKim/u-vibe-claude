@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const FORM_TO = 'bea70531511ca6a42bce51ef53196fd7';
+  const FORM_CC = ['5happy31', 'naver.com'].join(String.fromCharCode(64));
   const form = document.getElementById('contactForm');
   const msg = form.querySelector('.form-msg');
   const sendBtn = form.querySelector('button[type="submit"]');
@@ -94,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
       '연락처': form.elements.contact.value.trim(),
       '막힌 지점': form.elements.message.value.trim(),
       _subject: `[U-VIBE 문의] ${form.elements.type.value} · ${form.elements.name.value.trim()}`,
-      _cc: '5happy31@naver.com',
+      _cc: FORM_CC,
       _template: 'table',
       _captcha: 'false',
     };
