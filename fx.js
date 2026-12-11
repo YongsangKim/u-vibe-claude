@@ -24,7 +24,7 @@
     while ((node = walker.nextNode())) {
       const cs = getComputedStyle(node.parentElement);
       o.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-      o.fillStyle = '#000';
+      o.fillStyle = cs.color;
       const text = node.textContent;
       for (let i = 0; i < text.length; i++) {
         const ch = text[i];
@@ -44,7 +44,8 @@
     let pts = [];
     for (let y = 0; y < H; y += gap) {
       for (let x = 0; x < W; x += gap) {
-        if (data[(y * W + x) * 4 + 3] > 128) pts.push([x + (Math.random() - .5) * gap * .6, y + (Math.random() - .5) * gap * .6]);
+        const i = (y * W + x) * 4;
+        if (data[i + 3] > 128) pts.push([x + (Math.random() - .5) * gap * .4, y + (Math.random() - .5) * gap * .4, data[i], data[i + 1], data[i + 2]]);
       }
     }
     const max = mobile ? 2600 : 6000;
@@ -65,7 +66,9 @@
     let minX = W, maxX = 0;
     pts.forEach(([x]) => { if (x < minX) minX = x; if (x > maxX) maxX = x; });
     const size = mobile ? 1.6 : 2;
-    const parts = pts.map(([tx, ty]) => {
+    const endR = gap * 0.62;
+    const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+    const parts = pts.map(([tx, ty, tr, tg, tb]) => {
       const a = Math.random() * Math.PI * 2;
       const d = Math.max(W, H) * (0.45 + Math.random() * 0.5);
       const t = (tx - minX) / Math.max(1, maxX - minX);
@@ -74,7 +77,8 @@
         tx, ty,
         delay: Math.random() * 500 + t * 300,
         dur: 1100 + Math.random() * 500,
-        col: COLORS[Math.min(COLORS.length - 1, Math.floor(t * COLORS.length))],
+        from: hex(COLORS[Math.min(COLORS.length - 1, Math.floor(t * COLORS.length))]),
+        to: [tr, tg, tb],
         r: size * (0.7 + Math.random() * 0.6)
       };
     });
@@ -91,12 +95,15 @@
         const e = ease(k);
         const x = p.sx + (p.tx - p.sx) * e;
         const y = p.sy + (p.ty - p.sy) * e;
+        const m = Math.min(1, Math.max(0, (k - 0.55) / 0.45));
+        const mm = m * m * (3 - 2 * m);
+        const col = p.from.map((v, j) => Math.round(v + (p.to[j] - v) * mm));
         c.globalAlpha = 0.25 + 0.75 * e;
-        c.fillStyle = p.col;
-        c.beginPath(); c.arc(x, y, p.r, 0, Math.PI * 2); c.fill();
+        c.fillStyle = 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')';
+        c.beginPath(); c.arc(x, y, p.r + (endR - p.r) * mm, 0, Math.PI * 2); c.fill();
       }
-      if (!doneFlag && el > total - 150) { doneFlag = true; finish(); }
-      if (el < total + 900) requestAnimationFrame(frame);
+      if (!doneFlag && el > total * 0.9) { doneFlag = true; finish(); }
+      if (el < total + 1400) requestAnimationFrame(frame);
       else cv.remove();
     };
     requestAnimationFrame(frame);
