@@ -1,6 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('.site-header');
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  const toTop = document.querySelector('.to-top');
+  const darkZones = document.querySelectorAll('.contact, .site-footer');
+  const sendRow = document.querySelector('.form-foot');
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+    const tr = toTop.getBoundingClientRect();
+    const mid = window.innerHeight - 28 - tr.height / 2;
+    const dark = [...darkZones].some((z) => { const r = z.getBoundingClientRect(); return r.top < mid && r.bottom > mid; });
+    const s = sendRow && sendRow.getBoundingClientRect();
+    const covers = s && s.top < tr.bottom + 8 && s.bottom > tr.top - 8 && s.right > tr.left;
+    toTop.classList.toggle('show', window.scrollY > window.innerHeight * 0.8 && !covers);
+    toTop.classList.toggle('on-dark', dark);
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 

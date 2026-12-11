@@ -30,6 +30,16 @@ ol, ul { list-style: none; margin: 0; padding: 0; }
 .btn:active { transform: scale(.97); }
 .btn-dark { background: var(--ink); color: #fff; }
 .btn-line { background: transparent; }
+.to-top { position: fixed; right: 28px; bottom: 28px; z-index: 40; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--ink); border: 1px solid rgba(17, 17, 17, .14); box-shadow: 0 8px 24px -10px rgba(40, 20, 80, .35); overflow: hidden; isolation: isolate; opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .4s var(--ease), transform .4s var(--ease), visibility .4s, color .3s, background .3s, border-color .3s; -webkit-tap-highlight-color: transparent; }
+.to-top::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: linear-gradient(135deg, #94d2fb, #7e98f9 25%, #b080f6 50%, #e59aef 80%, #f492e7); transform: scale(0); transition: transform .5s var(--ease); }
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top.on-dark { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .3); box-shadow: none; }
+.to-top svg { transition: transform .4s var(--ease); }
+.to-top:hover { color: #fff; border-color: transparent; }
+.to-top:hover::before { transform: scale(1); }
+.to-top:hover svg { transform: translateY(-3px); }
+.to-top:active { transform: scale(.94); }
+@media (max-width: 720px) { .to-top { right: 16px; bottom: 16px; width: 46px; height: 46px; } }
 .arr { display: inline-block; transition: transform .3s var(--ease); }
 a:hover .arr, button:hover .arr { transform: translateX(5px); }
 
