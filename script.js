@@ -1,0 +1,80 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const menuBtn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('nav');
+  const setMenu = (open) => {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  const faqs = document.querySelectorAll('.faq details');
+  faqs.forEach((d) => d.addEventListener('toggle', () => {
+    if (d.open) faqs.forEach((o) => { if (o !== d) o.open = false; });
+  }));
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = document.querySelectorAll('.sec-head, .svc, .statement, .approach-body, .step, .who, .faq, .contact-body, .text-link');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    targets.forEach((t) => {
+      const sibs = [...t.parentElement.children];
+      t.classList.add('reveal');
+      t.style.transitionDelay = Math.min(sibs.indexOf(t), 3) * 0.08 + 's';
+      io.observe(t);
+    });
+  }
+
+  const FORM_TO = 'bea70531511ca6a42bce51ef53196fd7';
+  const form = document.getElementById('contactForm');
+  const msg = form.querySelector('.form-msg');
+  const sendBtn = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.elements._honey && form.elements._honey.value) return;
+    let ok = true;
+    form.querySelectorAll('[required]').forEach((f) => {
+      const bad = !f.value.trim();
+      f.closest('.field').classList.toggle('invalid', bad);
+      if (bad && ok) { f.focus(); ok = false; }
+    });
+    if (!ok) { msg.textContent = '이름, 연락처, 막힌 지점을 적어 주세요.'; return; }
+    if (!FORM_TO) { msg.textContent = '받을 메일 주소가 아직 설정되지 않았습니다.'; return; }
+
+    const data = {
+      '구분': form.elements.type.value,
+      '이름': form.elements.name.value.trim(),
+      '회사·브랜드명': form.elements.company.value.trim(),
+      '연락처': form.elements.contact.value.trim(),
+      '막힌 지점': form.elements.message.value.trim(),
+      _subject: `[U-VIBE 문의] ${form.elements.type.value} · ${form.elements.name.value.trim()}`,
+      _template: 'table',
+      _captcha: 'false',
+    };
+    sendBtn.disabled = true;
+    msg.textContent = '보내는 중입니다…';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + FORM_TO, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.status);
+      form.reset();
+      msg.textContent = '문의가 접수되었습니다. 정리해서 회신드리겠습니다.';
+    } catch (err) {
+      msg.textContent = '전송에 실패했습니다. 잠시 뒤 다시 시도해 주세요.';
+    } finally {
+      sendBtn.disabled = false;
+    }
+  });
+});
