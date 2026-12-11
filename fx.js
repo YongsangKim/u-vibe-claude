@@ -104,5 +104,5 @@
 
   const go = () => requestAnimationFrame(() => requestAnimationFrame(start));
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
-  setTimeout(() => { if (!root.classList.contains('fx-done') && !document.querySelector('.fx-canvas')) finish(); }, 4000);
+  setTimeout(() => { finish(); const cv = document.querySelector('.fx-canvas'); if (cv) setTimeout(() => cv.remove(), 1200); }, 5000);
 })();
