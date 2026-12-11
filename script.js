@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const goTo = (id, smooth) => {
     const t = id === 'top' ? null : document.getElementById(id);
     if (id !== 'top' && !t) return false;
-    const behavior = smooth ? 'smooth' : 'auto';
+    const behavior = smooth ? 'smooth' : 'instant';
     if (t) t.scrollIntoView({ behavior }); else window.scrollTo({ top: 0, behavior });
     return true;
   };
@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const id = decodeURIComponent(location.hash.slice(1));
     history.replaceState(null, '', location.pathname + location.search);
     setTimeout(() => goTo(id, false), 0);
+    window.addEventListener('load', () => goTo(id, false), { once: true });
   }
 
   document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', (e) => {
