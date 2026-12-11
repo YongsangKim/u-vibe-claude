@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = document.querySelectorAll('.sec-head, .svc-card, .statement, .approach-body, .step, .who, .faq, .contact-body, .text-link');
+  const targets = document.querySelectorAll('.sec-head, .svc-card, .statement, .approach-body, .step, .who, .faq, .contact-body, .text-link, .work-feature, .work-card, .clients');
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
