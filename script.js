@@ -14,6 +14,31 @@ document.addEventListener('DOMContentLoaded', () => {
   menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
+  const goTo = (id, smooth) => {
+    const t = id === 'top' ? null : document.getElementById(id);
+    if (id !== 'top' && !t) return false;
+    const behavior = smooth ? 'smooth' : 'auto';
+    if (t) t.scrollIntoView({ behavior }); else window.scrollTo({ top: 0, behavior });
+    return true;
+  };
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href').slice(1);
+    if (id && goTo(id, true)) e.preventDefault();
+  }));
+  if (location.hash) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    history.replaceState(null, '', location.pathname + location.search);
+    setTimeout(() => goTo(id, false), 0);
+  }
+
+  document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', (e) => {
+    const r = b.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    b.style.setProperty('--x', x + 'px');
+    b.style.setProperty('--y', y + 'px');
+    b.style.setProperty('--d', 2.2 * Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 'px');
+  }));
+
   const faqs = document.querySelectorAll('.faq details');
   faqs.forEach((d) => d.addEventListener('toggle', () => {
     if (d.open) faqs.forEach((o) => { if (o !== d) o.open = false; });
