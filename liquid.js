@@ -40,7 +40,7 @@ void main(){
  float f=field(p), fx=field(p+vec2(e,0.)), fy=field(p+vec2(0.,e));
  vec3 nr=normalize(vec3((f-fx)/e*.18,(f-fy)/e*.18,1.));
  float s=.5+.5*sin(6.2831*(f*1.8+nr.x*.35));
- float m=smoothstep(.25,.75,fbm(p*.35+vec2(uT*.03,-uT*.02))*1.3+.12+uv.x*.6);
+ float m=smoothstep(.1,.9,.5+uv.x*.7+(fbm(p*.35+vec2(.25*sin(uT*.06),.2*sin(uT*.045+1.)))-.5)*.7);
  vec3 c=mix(mix(vec3(1.,.84,.94),vec3(.74,.86,1.),m),vec3(.86,.82,1.),clamp(4.*m*(1.-m),0.,1.)*.85);
  c=mix(c*.9,min(c*1.06,vec3(1.)),s);
  vec3 Ld=normalize(vec3(-.4,.6,.7));
