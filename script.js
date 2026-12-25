@@ -71,11 +71,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const FORM_TO = 'bea70531511ca6a42bce51ef53196fd7';
-  const FORM_CC = ['5happy31', 'naver.com'].join(String.fromCharCode(64));
+  const FORM_URL = 'https://script.google.com/macros/s/AKfycbztIqi0OoJ6Gu53tcZ4AA_prF6b9XYg8g6xVJnQVmpybKSwVUckOlxvPRRObp9rPVo4/exec';
+  let askId = '';
   const form = document.getElementById('contactForm');
   const msg = form.querySelector('.form-msg');
   const sendBtn = form.querySelector('button[type="submit"]');
+  form.addEventListener('input', () => { askId = ''; });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.elements._honey && form.elements._honey.value) return;
@@ -86,29 +87,24 @@ document.addEventListener('DOMContentLoaded', () => {
       if (bad && ok) { f.focus(); ok = false; }
     });
     if (!ok) { msg.textContent = '이름, 연락처, 막힌 지점을 적어 주세요.'; return; }
-    if (!FORM_TO) { msg.textContent = '받을 메일 주소가 아직 설정되지 않았습니다.'; return; }
 
+    askId = askId || Date.now() + '-' + Math.random().toString(36).slice(2);
     const data = {
       '구분': form.elements.type.value,
       '이름': form.elements.name.value.trim(),
       '회사·브랜드명': form.elements.company.value.trim(),
       '연락처': form.elements.contact.value.trim(),
       '막힌 지점': form.elements.message.value.trim(),
-      _subject: `[U-VIBE 문의] ${form.elements.type.value} · ${form.elements.name.value.trim()}`,
-      _cc: FORM_CC,
-      _template: 'table',
-      _captcha: 'false',
+      _site: 'uvibe',
+      _id: askId,
     };
     sendBtn.disabled = true;
     msg.textContent = '보내는 중입니다…';
     try {
-      const res = await fetch('https://formsubmit.co/ajax/' + FORM_TO, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
-      });
+      const res = await fetch(FORM_URL, { method: 'POST', body: JSON.stringify(data) });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.status);
+      askId = '';
       form.reset();
       msg.textContent = '문의가 접수되었습니다. 정리해서 회신드리겠습니다.';
     } catch (err) {
