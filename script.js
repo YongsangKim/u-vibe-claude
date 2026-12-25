@@ -81,12 +81,15 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     if (form.elements._honey && form.elements._honey.value) return;
     let ok = true;
-    form.querySelectorAll('[required]').forEach((f) => {
+    form.querySelectorAll('.field [required]').forEach((f) => {
       const bad = !f.value.trim();
       f.closest('.field').classList.toggle('invalid', bad);
       if (bad && ok) { f.focus(); ok = false; }
     });
     if (!ok) { msg.textContent = '이름, 연락처, 막힌 지점을 적어 주세요.'; return; }
+    const agree = form.elements.agree;
+    agree.closest('.agree').classList.toggle('invalid', !agree.checked);
+    if (!agree.checked) { agree.focus(); msg.textContent = '개인정보 수집과 이용에 동의해 주세요.'; return; }
 
     askId = askId || Date.now() + '-' + Math.random().toString(36).slice(2);
     const data = {
@@ -95,6 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
       '회사·브랜드명': form.elements.company.value.trim(),
       '연락처': form.elements.contact.value.trim(),
       '막힌 지점': form.elements.message.value.trim(),
+      '개인정보 동의': agree.value,
       _site: 'uvibe',
       _id: askId,
     };

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <script>document.documentElement.classList.add('fx')</script>
 </head>
 <body>
@@ -275,6 +275,10 @@
           </div>
           <label class="field"><span>연락받을 이메일 또는 전화번호</span><input name="contact" type="text" required></label>
           <label class="field"><span>지금 막힌 지점</span><textarea name="message" rows="3" required></textarea></label>
+          <div class="privacy">
+            <p id="privacyText">이름, 회사·브랜드명, 연락처, 문의 내용은 문의 답변에만 쓰고 답변이 끝나면 지웁니다. 문의는 구글 스프레드시트에 저장되고 구글 메일로 전달됩니다. 동의하지 않으셔도 되지만, 그러면 문의를 받을 수 없습니다.</p>
+            <label class="agree"><input type="checkbox" name="agree" value="동의함" required aria-describedby="privacyText"><span>개인정보 수집과 이용에 동의합니다</span></label>
+          </div>
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-foot">
             <p class="form-msg" role="status" aria-live="polite"></p>
@@ -303,7 +307,7 @@
 </footer>
 <a class="to-top" href="#top" aria-label="맨 위로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-<script src="script.js?v=9"></script>
+<script src="script.js?v=10"></script>
 <script src="fx.js?v=3"></script>
 <script src="liquid.js?v=2"></script>
 </body>

@@ -217,6 +217,11 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.25; letter-spacing: -.0
 .field input:hover, .field textarea:hover { border-color: #7a7a7a; }
 .field input:focus, .field textarea:focus { outline: none; border-color: #b080f6; background: #44414c; box-shadow: 0 0 0 3px rgba(176,128,246,.25); }
 .field.invalid input, .field.invalid textarea { border-color: #ff7a9c; }
+.privacy p { font-size: 14px; color: #b5b5b5; }
+.agree { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; font-size: 15px; cursor: pointer; }
+.agree input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #b080f6; cursor: pointer; }
+.agree input:focus-visible { outline: 2px solid #b080f6; outline-offset: 3px; }
+.agree.invalid { color: #ff7a9c; }
 .form-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 8px; }
 .form-msg { font-size: 14px; color: #b5b5b5; }
 .contact .btn-dark { background: #fff; color: var(--ink); }
