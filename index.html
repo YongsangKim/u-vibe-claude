@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <script>document.documentElement.classList.add('fx')</script>
 </head>
 <body>
@@ -94,11 +94,45 @@
 
 <footer>
   <a class="logo" href="#top" aria-label="U-VIBE 처음으로"><img src="mark.svg" alt=""><svg viewBox="0 0 766 180" aria-hidden="true"><use href="#logo"/></svg></a>
-  <p>유바이브 (U-VIBE), 대표 김용상<br>사업자등록번호 334-27-02155, 경기도 광주시</p>
-  <p>방문 수를 알아보려고 구글 애널리틱스를 씁니다. 쿠키로 방문 기록을 모으며, 문의에 적으신 내용은 보내지 않습니다.</p>
+  <a class="up" href="#top" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a>
+  <div class="biz">
+    <dl>
+      <div><dt>상호</dt><dd>유바이브 (U-VIBE)</dd></div>
+      <div><dt>대표</dt><dd>김용상</dd></div>
+      <div><dt>사업자등록번호</dt><dd>334-27-02155</dd></div>
+      <div><dt>주소</dt><dd>경기도 광주시</dd></div>
+      <div><dt>이메일</dt><dd>sesses66@gmail.com</dd></div>
+    </dl>
+    <button class="policy-open" type="button" aria-haspopup="dialog">개인정보처리방침</button>
+  </div>
 </footer>
+<dialog class="policy" id="policy" aria-labelledby="policyTitle">
+  <div class="policy-top"><h2 id="policyTitle" tabindex="-1" autofocus>개인정보처리방침</h2><button class="policy-close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="policy-body" tabindex="0" role="group" aria-labelledby="policyTitle">
+    <p>유바이브(U-VIBE)는 필요한 정보만 받고, 아래에 적은 일에만 씁니다.</p>
+    <h3>문의하실 때</h3>
+    <dl>
+      <div><dt>받는 정보</dt><dd>이름, 이메일 또는 전화번호, 문의 내용, 회사나 가게 이름(선택)</dd></div>
+      <div><dt>쓰는 곳</dt><dd>문의 답변</dd></div>
+      <div><dt>보관</dt><dd>답변이 끝나면 구글 스프레드시트와 메일에서 지웁니다.</dd></div>
+    </dl>
+    <h3>사이트를 보실 때</h3>
+    <dl>
+      <div><dt>모으는 정보</dt><dd>쿠키, 방문한 시각과 페이지, 누른 단추, 브라우저와 기기 종류, 대략적인 지역</dd></div>
+      <div><dt>쓰는 곳</dt><dd>방문 수 확인과 사이트 개선. 광고에는 쓰지 않습니다.</dd></div>
+      <div><dt>보관</dt><dd>구글 애널리틱스에 최대 14개월</dd></div>
+      <div><dt>거부 방법</dt><dd>브라우저 설정에서 쿠키를 막거나 <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" target="_blank" rel="noopener">구글 애널리틱스 차단 프로그램</a>을 쓰시면 됩니다. 막아도 사이트는 그대로 보실 수 있습니다.</dd></div>
+    </dl>
+    <h3>구글에 맡기는 정보</h3>
+    <p>위 정보는 구글(Google LLC)의 서비스에 저장됩니다. 문의를 보내거나 사이트를 보실 때 인터넷으로 미국 등 구글 서버가 있는 나라에 전달되며, 보관 기간은 위와 같습니다. 원하지 않으시면 문의를 보내지 않거나 쿠키를 막으시면 됩니다. <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener">구글 개인정보처리방침과 연락처</a></p>
+    <p>법에 따라 요구받은 경우가 아니면 다른 곳에 주지 않습니다.</p>
+    <h3>내 정보 확인과 삭제</h3>
+    <p>내 정보를 보거나 고치거나 지워 달라고 하실 수 있고, 그만 쓰라고 하실 수도 있습니다. 아래 이메일이나 <a class="policy-ask" href="#contact">문의 칸</a>으로 알려 주세요.</p>
+    <p>개인정보 책임자: 대표 김용상<br>이메일: sesses66@gmail.com<br>시행일: 2026년 12월 29일</p>
+  </div>
+</dialog>
 <script src="visit.js?v=1"></script>
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 <script src="fx.js?v=3"></script>
 <script src="liquid.js?v=2"></script>
 </body>

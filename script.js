@@ -10,6 +10,12 @@
     pause.textContent = still ? '다시 움직이기' : '움직임 멈추기';
   });
 
+  const policy = document.getElementById('policy');
+  document.querySelector('.policy-open').addEventListener('click', () => { policy.showModal(); policy.querySelector('.policy-body').scrollTop = 0; });
+  policy.querySelector('.policy-close').addEventListener('click', () => policy.close());
+  policy.querySelector('.policy-ask').addEventListener('click', () => policy.close());
+  policy.addEventListener('click', (e) => { if (e.target === policy) policy.close(); });
+
   document.querySelectorAll('.kmong-link').forEach((a) => a.addEventListener('click', () => window.visit?.('kmong_click')));
 
   const FORM_URL = 'https://script.google.com/macros/s/AKfycbztIqi0OoJ6Gu53tcZ4AA_prF6b9XYg8g6xVJnQVmpybKSwVUckOlxvPRRObp9rPVo4/exec';
