@@ -71,6 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  document.querySelectorAll('.kmong-link').forEach((a) => a.addEventListener('click', () => window.visit?.('kmong_click')));
+
   const FORM_URL = 'https://script.google.com/macros/s/AKfycbztIqi0OoJ6Gu53tcZ4AA_prF6b9XYg8g6xVJnQVmpybKSwVUckOlxvPRRObp9rPVo4/exec';
   let askId = '';
   const form = document.getElementById('contactForm');
@@ -108,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch(FORM_URL, { method: 'POST', body: JSON.stringify(data) });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.status);
+      window.visit?.('generate_lead');
       askId = '';
       form.reset();
       msg.textContent = '문의가 접수되었습니다. 정리해서 회신드리겠습니다.';
